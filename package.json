@@ -1,0 +1,19 @@
+{
+  "name": "create-ai-gmb-post",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@aws-sdk/client-lambda": "^3.787.0",
+    "@aws-sdk/client-s3": "^3.837.0",
+    "@aws-sdk/s3-request-presigner": "^3.837.0",
+    "axios": "^1.8.4",
+    "google-auth-library": "^9.15.1",
+    "openai": "^5.8.2"
+  }
+}
