@@ -1,6 +1,6 @@
 import knex from "/opt/nodejs/db.js";
 import DatabaseTableConstants from "/opt/nodejs/DatabaseTableConstants.js";
-import { S3Client, GetObjectCommand, DeleteObjectCommand, PutObjectCommand } from "@aws-sdk/client-s3";
+import { S3Client, GetObjectCommand, PutObjectCommand } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 import axios from "axios";
 import AiUtils from "./aiUtils";
@@ -74,7 +74,7 @@ class Utils {
             topic = topics[selectedIndex];
         }
 
-        const summary = AiUtils.getPostText(
+        const summary = await AiUtils.getPostText(
             gmbData.business_name,
             gmbData.primary_category,
             gmbData.additional_categories,
@@ -102,7 +102,7 @@ class Utils {
             localPostInstance.media = [{ url: selectedPhotoUrl , mediaFormat: "PHOTO" }];
         }
 
-        return localPostInstance;
+        return { localPostInstance };
     }
 
     static async createLocalPost(accountId, locationId, localPostInstance, googleAccessToken) {

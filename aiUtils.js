@@ -1,5 +1,5 @@
-const OpenAI = require("openai");
-const layerUtils = require("/opt/nodejs/utils.js");
+import OpenAI from "openai";
+import layerUtils from "/opt/nodejs/utils.js";
 
 class AiUtils {
     static async getOpenAiClient() {
@@ -14,7 +14,7 @@ class AiUtils {
         try {
             const openai = await this.getOpenAiClient();
             const response = await openai.chat.completions.create({
-                model: "gpt-4.1-nano",
+                model: "gpt-4o-mini",
                 messages: [{ role: "user", content: prompt }],
                 temperature: 0.2,
             });
@@ -69,4 +69,4 @@ class AiUtils {
     }
 }
 
-module.exports = AiUtils;
+export default AiUtils;
