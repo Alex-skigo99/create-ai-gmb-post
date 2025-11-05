@@ -3,7 +3,7 @@ import DatabaseTableConstants from "/opt/nodejs/DatabaseTableConstants.js";
 import { S3Client, GetObjectCommand, PutObjectCommand } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 import axios from "axios";
-import AiUtils from "./aiUtils";
+import AiUtils from "./aiUtils.js";
 
 const s3Client = new S3Client({ region: "us-east-2" });
 
@@ -16,7 +16,7 @@ class Utils {
     }
 
     static async fetchScheduleFromDatabase(schedule_id, gmb_id) {
-        const scheduleData = await knex(DatabaseTableConstants.GMB_SCHEDULE_TABLE)
+        const scheduleData = await knex(DatabaseTableConstants.SCHEDULE_POST_TABLE)
             .where({ id: schedule_id, gmb_id })
             .first();
         
@@ -99,7 +99,7 @@ class Utils {
         const selectedPhotoUrl = await Utils.selectPhotoForPost(mediaData);
 
         if (selectedPhotoUrl) {
-            localPostInstance.media = [{ url: selectedPhotoUrl , mediaFormat: "PHOTO" }];
+            localPostInstance.media = [{ sourceUrl: selectedPhotoUrl , mediaFormat: "PHOTO" }];
         }
 
         return { localPostInstance };

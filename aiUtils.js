@@ -63,6 +63,7 @@ class AiUtils {
 
         prompt += "Ensure the post is concise, engaging, and relevant to the business. Your response should ONLY be the post text, with no wrapper text or formatting.";
 
+        console.log("prompt: ", prompt);
         const aiResponse = await this.generateResponse(prompt);
 
         return aiResponse.choices[0].message.content.trim();

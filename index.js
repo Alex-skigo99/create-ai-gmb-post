@@ -28,6 +28,8 @@ const fetchValidGoogleAccessToken = async (account_id, organization_id) => {
     }
 
     const refreshToken = await layerUtils.decryptGoogleToken(googleCred.google_refresh_token);
+    console.log(`Obtained refresh token for account ${account_id}`);
+
     return await getAccessTokenFromRefreshToken(refreshToken);
 };
 
@@ -80,7 +82,7 @@ export const handler = async (event) => {
             }
 
             console.log("Updating schedule post count.");
-            await trx(DatabaseTableConstants.GMB_SCHEDULE_TABLE)
+            await trx(DatabaseTableConstants.SCHEDULE_POST_TABLE)
                 .where({ id: schedule_id, gmb_id })
                 .increment('post_count', 1);
         });
